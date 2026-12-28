@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080f20;
+    color: #ffffff;
+    line-height: 1.7;
+}
+
+:root {
+    --blue: #38bdf8;
+    --gold: #e5c77b;
+    --dark: #080f20;
+    --card: #111c32;
+}
+
+/* Navigation */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,15,32,0.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #26344c;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+/* Homepage */
+
+.hero {
+    min-height: 90vh;
+    max-width: 1200px;
+    margin: auto;
+    padding: 70px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: appear 1s ease;
+}
+
+.welcome {
+    color: var(--blue);
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.2;
+}
+
+.hero h1 span,
+section h2 span {
+    color: var(--blue);
+}
+
+.hero h2 {
+    color: var(--gold);
+    margin: 20px 0;
+    font-size: 22px;
+}
+
+.hero-content > p:not(.welcome) {
+    color: #aebbd0;
+    max-width: 550px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 27px;
+    background: var(--blue);
+    color: #080f20;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--gold);
+    transform: translateY(-4px);
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-box {
+    width: 280px;
+    height: 350px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--blue);
+    border-radius: 45% 45% 20px 20px;
+    background: linear-gradient(145deg,#172c50,#101a30);
+    box-shadow: 0 0 50px rgba(56,189,248,0.15);
+    font-size: 85px;
+    font-weight: 800;
+    color: var(--gold);
+}
+
+/* Sections */
+
+section:not(.hero) {
+    padding: 100px 30px;
+    text-align: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section h2 {
+    font-size: 38px;
+    margin-bottom: 30px;
+}
+
+section > p {
+    color: #aebbd0;
+    max-width: 750px;
+    margin: auto;
+}
+
+/* Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.card {
+    background: var(--card);
+    padding: 30px;
+    border: 1px solid #273b59;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+    box-shadow: 0 10px 30px rgba(56,189,248,0.12);
+}
+
+.card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aebbd0;
+}
+
+/* Contact */
+
+#contact {
+    background: #101b30;
+    border-radius: 25px;
+    margin-bottom: 60px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #050a14;
+    color: #8997ad;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* Animation */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 60px;
+    }
+
+    .hero-content > p:not(.welcome) {
+        margin: auto;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-image {
+        margin-top: 30px;
+    }
+
+    section:not(.hero) {
+        padding: 65px 20px;
+    }
+}
